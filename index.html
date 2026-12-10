@@ -222,22 +222,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <script>
 {
 const P=[
- {k:"83%",ks:"cost cut",t:"Campaign Notification Platform",d:"In-house, event-driven campaign platform that replaced MoEngage. Kafka-backed fan-out, Redis for hot state, PostgreSQL for campaigns, and a monthly platform-health report to the CEO.",g:["Go","Kafka","Redis","PostgreSQL","GCP"]},
- {k:"6.6M+",ks:"users",t:"Centralized Communication System",d:"One pipeline for push (FCM, APNs), email, SMS and WhatsApp, with per-user preferred channels. Moving WhatsApp to async templated messaging cut vendor response from ~950 ms to ~10 ms.",g:["Go","Kafka","RabbitMQ","FCM/APNs"]},
+ {k:"83%",ks:"cost cut",t:"Campaign Notification Platform",d:"In-house, event-driven campaign platform that replaced MoEngage. Kafka-backed fan-out, Redis for hot state, PostgreSQL for campaigns, and a monthly platform-health report to the CEO.",g:["Go","Kafka","Redis","PostgreSQL","GCP Scheduler","CSL","XMPP"]},
+ {k:"6.6M+",ks:"users",t:"Centralized Communication System",d:"One pipeline for push (FCM, APNs), email, SMS and WhatsApp, with per-user preferred channels. Moving WhatsApp to async templated messaging cut vendor response from ~950 ms to ~10 ms.",g:["Go","Kafka","RabbitMQ","FCM/APNs","Redis","PostgreSQL","ClickHouse"]},
  {k:"75%",ks:"lower p99",t:"BuyLead Display API via CDC",d:"Replaced read-heavy queries with Debezium-based logical replication, taking p99 latency from 200 ms to 50 ms under peak traffic.",g:["Go","Debezium","PostgreSQL","Kafka"]},
- {k:"50+",ks:"endpoints",t:"PHP monolith to Go microservices",d:"Led the migration of legacy PHP endpoints to Go services, with 30% faster average responses and horizontal scaling.",g:["Go","Microservices","REST"]},
- {k:"ms",ks:"over 5 crore rows",t:"Campaign Reachability API",d:"Returns reachable user and device counts for audiences of up to 7 lakh users while the marketer waits, using pre-aggregated counters instead of scanning the primary database.",g:["Go","BigQuery","PostgreSQL"]},
- {k:"90%+",ks:"compliance",t:"LLM API Doc Enhancement Agent",d:"Static and dynamic code analysis with an LLM that fixes OpenAPI/Swagger specs across services, plus a Copilot proof of concept that drafts unit tests and merge requests.",g:["LLM agents","OpenAPI","GitHub Copilot"]},
- {k:"Millions",ks:"listings",t:"Gemini product-title pipeline",d:"Agentic AI pipeline on Google Gemini that generates SEO-friendly product display titles, replacing legacy static rules.",g:["Gemini","Agentic AI","Go"]},
- {k:"POC",ks:"~1M LOC",t:"Code knowledge graph for AI agents",d:"Measured whether a knowledge graph of a large Go monorepo improves Claude Code accuracy and token use, benchmarked against LSP-based tools.",g:["Claude Code","networkx","MCP"]}
+ {k:"50+",ks:"endpoints",t:"PHP monolith to Go microservices",d:"Led the migration of legacy PHP endpoints to Go services, with 30% faster average responses and horizontal scaling.",g:["Go","Microservices","REST","Kafka","RabbitMQ"]},
+ {k:"Under 50 ms",ks:"over 5 crore rows",t:"Campaign Reachability API",d:"Returns reachable user and device counts for audiences of up to 7 lakh users while the marketer waits, using pre-aggregated counters instead of scanning the primary database.",g:["Go","BigQuery","PostgreSQL","Redis","ClickHouse","Kafka"]},
+ {k:"90%+",ks:"compliance",t:"LLM API Doc Enhancement Agent",d:"Static and dynamic code analysis with an LLM that fixes OpenAPI/Swagger specs across services, plus a Copilot proof of concept that drafts unit tests and merge requests.",g:["AI agents","LiteLLM","LangGraph","Vector DB"]},
+ {k:"Millions",ks:"listings",t:"Gemini product-title pipeline",d:"Agentic AI pipeline on Google Gemini that generates SEO-friendly product display titles, replacing legacy static rules.",g:["Google Gemini","Agentic AI","Go","Prompting","Kafka"]},
+ {k:"POC",ks:"~1M LOC",t:"Code knowledge graph for AI agents",d:"Measured whether a knowledge graph of a large Go monorepo improves Claude Code accuracy and token use, benchmarked against LSP-based tools.",g:["Claude Code","Agentic AI","MCP"]}
 ];
 const S=[
  ["Languages",["Go","Python","Java","C/C++","SQL","Bash"],["Go"]],
  ["Architecture",["Microservices","Distributed systems","Event-driven","REST","gRPC","System design","High availability"],["Microservices","Event-driven","REST"]],
- ["Data",["PostgreSQL","Redis","MongoDB","Elasticsearch","BigQuery","Debezium CDC","MS SQL Server"],["PostgreSQL","Redis","Elasticsearch"]],
+ ["Data",["PostgreSQL","Redis","MongoDB","Elasticsearch","BigQuery","Debezium CDC","MS SQL Server","Cassandra","ClickHouse"],["PostgreSQL","Redis","Elasticsearch"]],
  ["Messaging",["Kafka","RabbitMQ"],["Kafka"]],
  ["Cloud & DevOps",["GCP","AWS","Docker","Kubernetes","CI/CD","Linux","Git"],["GCP","Docker","Linux"]],
- ["Observability",["Grafana","Prometheus","Kibana","Zabbix"],["Grafana","Kibana"]],
+ ["Observability",["Grafana","Prometheus","Kibana","Zabbix","New Relic"],["Grafana","Kibana"]],
  ["AI",["Agentic AI","LLM integration","Gemini","Claude Code","GitHub Copilot","MCP","Prompt engineering"],["Claude Code","Gemini"]]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
