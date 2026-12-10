@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priyanshu Ranjan</title>
+<meta name="claude:search" content="A personal portfolio website for a senior backend software engineer, showing his experience, key projects, skills and contact links. It opens with a live animated diagram of an event-driven notification pipeline beside headline impact numbers, styled like an engineering control room in steel grey, black and signal red. Also known as a developer portfolio, personal site or online CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a senior engineer's portfolio, confident and precise
+   IDEA a production control room: the systems he built shown running
+   PICTURE live pipeline: Kafka topic -> Go consumers -> push, email, SMS, WhatsApp, with a throughput readout
+   COLOUR steel panel, black, white, signal red for what matters
+   TYPE Inter Tight display + Inter text
+   LAYOUT laptop: name and intro left, pipeline panel right; phone: name, pipeline, links */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f7,#101315);--panel:light-dark(#d5dbe0,#1b2024);--card:light-dark(#ffffff,#161a1d);--ink:light-dark(#0c0e10,#eef1f3);--mute:light-dark(#4a535b,#a3adb5);--line:light-dark(#bcc4cb,#2c3338);--red:#e8251a;--ok:light-dark(#1f7a4d,#4ccb8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:24px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,5vw,80px);padding-inline:max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font:800 18px "Inter Tight",sans-serif;text-decoration:none}
+.logo b{color:var(--red)}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:15px;padding:8px 10px;border-radius:6px;color:var(--mute)}
+.links a:hover,.links a:focus-visible{color:var(--ink);background:var(--panel)}
+@media(max-width:600px){.links a{padding:6px 7px;font-size:14px}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Priyanshu<b>.</b>dev</a>
+  <div class="links"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<style>
+.hero{background:var(--panel);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:99px;margin-bottom:20px}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 25%,transparent)}
+.hero h1{font-size:clamp(44px,6.4vw,80px);font-weight:800;line-height:1}
+.role{font:600 clamp(19px,2vw,23px)/1.3 "Inter Tight",sans-serif;margin:14px 0 16px}
+.role span{color:var(--red)}
+.intro{color:var(--mute);max-width:52ch;margin:0 0 24px;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid var(--ink)}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn svg{width:18px;height:18px}
+.console{background:#0c0f11;color:#e8edf0;border-radius:14px;padding:16px;box-shadow:0 1px 0 #ffffff14 inset,0 20px 40px -24px #0008}
+.chead{display:flex;justify-content:space-between;align-items:center;font:500 13px "JetBrains Mono",monospace;color:#9aa6ae;margin-bottom:8px;gap:8px;flex-wrap:wrap}
+.chead b{color:#4ccb8a;font-weight:500}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.readout div{background:#161b1f;border-radius:8px;padding:8px 10px}
+.readout small{display:block;font-size:13px;color:#9aa6ae}
+.readout strong{font:700 20px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.readout .r{color:#ff5a4f}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.fig{min-height:300px}}
+</style>
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <div class="status"><i></i>Open to Senior Backend roles</div>
+    <h1>Priyanshu Ranjan</h1>
+    <p class="role">Senior Software Engineer · <span>Golang</span> · Distributed Systems</p>
+    <p class="intro">I build high-scale backend platforms in Go: event-driven pipelines, low-latency APIs and communication infrastructure that millions of people rely on every day. 4.5 years at IndiaMART, owning systems from design to production.</p>
+    <div class="cta">
+      <a class="btn p" href="#contact">Get in touch</a>
+      <a class="btn" href="https://www.linkedin.com/in/priyanshu-ranjan-6043131aa/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></svg>LinkedIn</a>
+      <a class="btn" href="https://github.com/priyanshu43055"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>GitHub</a>
+      <a class="btn" href="https://leetcode.com/u/priyanshu055/">LeetCode</a>
+    </div>
+  </div>
+  <div class="console" aria-label="Animated diagram of an event-driven notification pipeline">
+    <div class="chead"><span>campaign-notification · prod</span><b>● healthy</b></div>
+    <div class="fig"><svg id="pipe"></svg></div>
+    <div class="readout">
+      <div><small>API requests / day</small><strong>25M+</strong></div>
+      <div><small>p99 latency</small><strong class="r">50 ms</strong></div>
+      <div><small>Users reached</small><strong>6.6M+</strong></div>
+    </div>
+  </div>
+</div></header>
+
+<style>
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stat{background:var(--card);padding:22px 20px}
+.stat strong{display:block;font:800 clamp(32px,3.6vw,44px)/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.stat strong em{font-style:normal;color:var(--red)}
+.stat span{display:block;margin-top:8px;color:var(--mute);font-size:15px;line-height:1.4}
+</style>
+<section class="band stats" aria-label="Impact in numbers"><div class="wrap">
+  <div class="stat"><strong>83<em>%</em></strong><span>annual cost cut by replacing a SaaS vendor (INR 2.5M)</span></div>
+  <div class="stat"><strong>75<em>%</em></strong><span>p99 latency reduction, 200 ms to 50 ms</span></div>
+  <div class="stat"><strong>50<em>+</em></strong><span>PHP monolith endpoints migrated to Go</span></div>
+  <div class="stat"><strong>90<em>%+</em></strong><span>OpenAPI compliance via an LLM agent</span></div>
+  <div class="stat"><strong>4.5<em> yrs</em></strong><span>production Go, all at scale</span></div>
+</div></section>
+
+<style>
+.work .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(24px,4vw,56px)}
+.work aside p{color:var(--mute);margin:0}
+.co{font:700 20px "Inter Tight",sans-serif;margin-bottom:4px}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl>li{position:relative;padding:0 0 32px 26px}
+.tl>li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.tl>li.now::before{background:var(--red);border-color:var(--red)}
+.tl h3{font-size:22px}
+.when{font-size:14px;color:var(--mute);margin:4px 0 10px;white-space:nowrap}
+.tl ul{margin:0;padding-left:18px}
+.tl ul li{margin-bottom:6px}
+.tl b{font-weight:600}
+@media(max-width:760px){.work .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band work" id="work"><div class="wrap">
+  <aside>
+    <h2>Experience</h2>
+    <p class="co">IndiaMART Intermesh Ltd.</p>
+    <p>India's largest B2B marketplace. Noida, Feb 2022 to present.</p>
+  </aside>
+  <ol class="tl">
+    <li class="now"><h3>Senior Software Engineer</h3><p class="when">Nov 2025 – Present</p>
+      <ul>
+        <li>Architected and own an in-house <b>Campaign Notification Platform</b> (Go, Kafka, Redis, PostgreSQL, GCP) replacing MoEngage, cutting annual spend by <b>83% (INR 2.5M)</b> and keeping user data in-house.</li>
+        <li>Designed a <b>Reachability API</b> that returns user and device counts in milliseconds for audiences of up to 7 lakh users over ~5 crore records, using pre-aggregated counters from BigQuery.</li>
+        <li>Built an <b>agentic AI pipeline on Google Gemini</b> that generates product display titles across millions of catalog listings.</li>
+        <li>Built an <b>LLM-driven API Doc Enhancement Agent</b>, raising OpenAPI/Swagger compliance above 90%, and led a GitHub Copilot SDLC proof of concept for unit-test and merge-request automation.</li>
+        <li>Own the <b>Elasticsearch</b> module for lead-management transactions; mentor new engineers through the Golang onboarding program.</li>
+      </ul></li>
+    <li><h3>Software Engineer</h3><p class="when">Jul 2022 – Nov 2025</p>
+      <ul>
+        <li>Built and scaled the <b>Centralized Display Feed API</b> in Go with concurrency patterns, serving <b>25M+ daily requests</b> at high availability.</li>
+        <li>Cut BuyLead Display API <b>p99 latency by 75%</b> (200 ms to 50 ms) with Debezium-based data replication.</li>
+        <li>Led the migration of <b>50+ legacy PHP endpoints</b> to Go microservices, 30% faster responses.</li>
+        <li>Built the <b>Centralized Communication System</b> and Preferred Channel service for <b>6.6M+ active users</b> across push, email, SMS and WhatsApp.</li>
+        <li>Led root cause analysis of production incidents with Grafana, Prometheus and Kibana.</li>
+      </ul></li>
+    <li><h3>Software Engineer Intern</h3><p class="when">Feb 2022 – Jul 2022</p>
+      <ul>
+        <li>Migrated core Lead Purchase APIs to Go with a <b>45% latency reduction</b>, and supported the GCP US to India region migration.</li>
+      </ul></li>
+  </ol>
+</div></section>
+
+<style>
+.projects{background:var(--panel);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.pj{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.pj .k{font:800 30px/1 "Inter Tight",sans-serif;color:var(--red);font-variant-numeric:tabular-nums}
+.pj .k small{font-size:15px;font-weight:600;color:var(--mute);margin-left:6px}
+.pj h3{font-size:20px}
+.pj p{margin:0;color:var(--mute);font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;font-weight:500;padding:4px 9px;border-radius:6px;background:var(--panel)}
+</style>
+<section class="band projects" id="projects"><div class="wrap">
+  <h2>Selected projects</h2>
+  <div class="grid" id="pjs"></div>
+</div></section>
+
+<style>
+.skills .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(24px,4vw,56px)}
+.skills aside p{color:var(--mute);margin:0}
+.sk{display:grid;gap:18px}
+.sk>div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.sk h3{font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:14px;padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.chips span.m{border-color:var(--ink);font-weight:600}
+@media(max-width:760px){.skills .wrap{grid-template-columns:minmax(0,1fr)}.sk>div{grid-template-columns:minmax(0,1fr);gap:8px}}
+</style>
+<section class="band skills" id="skills"><div class="wrap">
+  <aside>
+    <h2>Skills</h2>
+    <p>Bold chips are the tools I use in production every week. B.Tech in Information Technology, MAKAUT, 2022, CGPA 9.01/10.</p>
+  </aside>
+  <div class="sk" id="sk"></div>
+</div></section>
+
+<style>
+.contact{background:#0c0f11;color:#eef1f3}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.contact h2{font-size:clamp(34px,5vw,60px);margin-bottom:14px}
+.contact h2 span{color:#ff5a4f}
+.contact p{color:#a3adb5;margin:0;max-width:52ch}
+.cl{display:grid;gap:10px}
+.cl a,.cl button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:12px 16px;border:1px solid #2c3338;border-radius:10px;text-decoration:none;color:#eef1f3;background:#161a1d;font:500 16px Inter,sans-serif;cursor:pointer;text-align:left;width:100%}
+.cl a:hover,.cl button:hover{border-color:#ff5a4f}
+.cl a:focus-visible,.cl button:focus-visible{outline:3px solid #ff5a4f;outline-offset:2px}
+.cl small{color:#a3adb5;font-size:14px;overflow-wrap:anywhere}
+footer{background:#0c0f11;color:#7d8891;font-size:14px;padding:20px max(5vw,16px);border-top:1px solid #22282c}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Let's build something <span>reliable</span>.</h2>
+    <p>I'm looking for Senior Backend / Senior Software Engineer roles in Go: distributed systems, event-driven platforms and products at scale. Based in Noida, open to Delhi NCR, Bengaluru and remote.</p>
+  </div>
+  <div class="cl">
+    <button type="button" id="copy"><span>prince43055kumar@gmail.com</span><small id="cm">Copy email</small></button>
+    <a href="https://www.linkedin.com/in/priyanshu-ranjan-6043131aa/"><span>LinkedIn</span><small>priyanshu-ranjan</small></a>
+    <a href="https://github.com/priyanshu43055"><span>GitHub</span><small>priyanshu43055</small></a>
+    <a href="https://leetcode.com/u/priyanshu055/"><span>LeetCode</span><small>priyanshu055</small></a>
+  </div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Priyanshu Ranjan</span><span>Senior Software Engineer · Golang · Noida, India</span></div></footer>
+
+<script>
+{
+const P=[
+ {k:"83%",ks:"cost cut",t:"Campaign Notification Platform",d:"In-house, event-driven campaign platform that replaced MoEngage. Kafka-backed fan-out, Redis for hot state, PostgreSQL for campaigns, and a monthly platform-health report to the CEO.",g:["Go","Kafka","Redis","PostgreSQL","GCP"]},
+ {k:"6.6M+",ks:"users",t:"Centralized Communication System",d:"One pipeline for push (FCM, APNs), email, SMS and WhatsApp, with per-user preferred channels. Moving WhatsApp to async templated messaging cut vendor response from ~950 ms to ~10 ms.",g:["Go","Kafka","RabbitMQ","FCM/APNs"]},
+ {k:"75%",ks:"lower p99",t:"BuyLead Display API via CDC",d:"Replaced read-heavy queries with Debezium-based logical replication, taking p99 latency from 200 ms to 50 ms under peak traffic.",g:["Go","Debezium","PostgreSQL","Kafka"]},
+ {k:"50+",ks:"endpoints",t:"PHP monolith to Go microservices",d:"Led the migration of legacy PHP endpoints to Go services, with 30% faster average responses and horizontal scaling.",g:["Go","Microservices","REST"]},
+ {k:"ms",ks:"over 5 crore rows",t:"Campaign Reachability API",d:"Returns reachable user and device counts for audiences of up to 7 lakh users while the marketer waits, using pre-aggregated counters instead of scanning the primary database.",g:["Go","BigQuery","PostgreSQL"]},
+ {k:"90%+",ks:"compliance",t:"LLM API Doc Enhancement Agent",d:"Static and dynamic code analysis with an LLM that fixes OpenAPI/Swagger specs across services, plus a Copilot proof of concept that drafts unit tests and merge requests.",g:["LLM agents","OpenAPI","GitHub Copilot"]},
+ {k:"Millions",ks:"listings",t:"Gemini product-title pipeline",d:"Agentic AI pipeline on Google Gemini that generates SEO-friendly product display titles, replacing legacy static rules.",g:["Gemini","Agentic AI","Go"]},
+ {k:"POC",ks:"~1M LOC",t:"Code knowledge graph for AI agents",d:"Measured whether a knowledge graph of a large Go monorepo improves Claude Code accuracy and token use, benchmarked against LSP-based tools.",g:["Claude Code","networkx","MCP"]}
+];
+const S=[
+ ["Languages",["Go","Python","Java","C/C++","SQL","Bash"],["Go"]],
+ ["Architecture",["Microservices","Distributed systems","Event-driven","REST","gRPC","System design","High availability"],["Microservices","Event-driven","REST"]],
+ ["Data",["PostgreSQL","Redis","MongoDB","Elasticsearch","BigQuery","Debezium CDC","MS SQL Server"],["PostgreSQL","Redis","Elasticsearch"]],
+ ["Messaging",["Kafka","RabbitMQ"],["Kafka"]],
+ ["Cloud & DevOps",["GCP","AWS","Docker","Kubernetes","CI/CD","Linux","Git"],["GCP","Docker","Linux"]],
+ ["Observability",["Grafana","Prometheus","Kibana","Zabbix"],["Grafana","Kibana"]],
+ ["AI",["Agentic AI","LLM integration","Gemini","Claude Code","GitHub Copilot","MCP","Prompt engineering"],["Claude Code","Gemini"]]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('pjs').innerHTML=P.map(p=>`<article class="pj"><div class="k">${esc(p.k)}<small>${esc(p.ks)}</small></div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="tags">${p.g.map(x=>`<span>${esc(x)}</span>`).join('')}</div></article>`).join('');
+document.getElementById('sk').innerHTML=S.map(([h,a,m])=>`<div><h3>${esc(h)}</h3><div class="chips">${a.map(x=>`<span class="${m.includes(x)?'m':''}">${esc(x)}</span>`).join('')}</div></div>`).join('');
+
+const btn=document.getElementById('copy'),cm=document.getElementById('cm');
+btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('prince43055kumar@gmail.com');cm.textContent='Copied'}catch(e){cm.textContent='Select and copy'}setTimeout(()=>{cm.textContent='Copy email'},2000)});
+
+const s=document.getElementById('pipe');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let nodes=[],dots=[],raf=0;
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const narrow=W<520,mL=narrow?8:12,mR=narrow?8:12;
+  const x1=mL+(narrow?46:80),x2=narrow?W*0.47:W*0.5,x3=W-mR-(narrow?48:96);
+  const outs=[["Push","FCM · APNs"],["Email","SMTP vendors"],["SMS","OTP + promo"],["WhatsApp","templated"]];
+  const oy=outs.map((_,i)=>H*0.14+i*(H*0.72/3));
+  const cy=H/2;
+  let g=`<defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#3a444b"/><stop offset="1" stop-color="#2a3237"/></linearGradient></defs>`;
+  const box=(cx,cy,w,h,t,sub,hi)=>`<g><rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="8" fill="${hi?'#e8251a':'url(#lg)'}" stroke="${hi?'#ff7a70':'#4a555d'}"/><text x="${cx}" y="${cy-(sub?3:-5)}" text-anchor="middle" fill="#fff" font-family="Inter Tight, Inter, Arial, sans-serif" font-weight="700" font-size="${narrow?13:15}">${t}</text>${sub?`<text x="${cx}" y="${cy+14}" text-anchor="middle" fill="${hi?'#ffe1de':'#9aa6ae'}" font-family="Inter, Arial, sans-serif" font-size="${narrow?11:12}">${sub}</text>`:''}</g>`;
+  const paths=[];
+  outs.forEach((o,i)=>{paths.push(`M${x2},${cy} C${(x2+x3)/2},${cy} ${(x2+x3)/2},${oy[i]} ${x3-(narrow?47:62)},${oy[i]}`)});
+  const inPath=`M${x1+(narrow?45:66)},${cy} L${x2-(narrow?46:58)},${cy}`;
+  g+=`<path d="${inPath}" stroke="#4a555d" stroke-width="2" fill="none"/>`;
+  paths.forEach(p=>g+=`<path d="${p}" stroke="#4a555d" stroke-width="2" fill="none"/>`);
+  g+=box(x1,cy,narrow?90:132,58,"Kafka",narrow?"events":"campaign.events");
+  g+=box(x2,cy,narrow?92:116,70,"Go workers","worker pool",true);
+  outs.forEach((o,i)=>g+=box(x3,oy[i],narrow?94:124,narrow?40:46,o[0],narrow?'':o[1]));
+  g+=`<g id="dots"></g>`;
+  s.innerHTML=g;
+  nodes={inPath,paths,svg:s};
+  dots=[];
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+const pathEls=()=>[...s.querySelectorAll('path')];
+let t0=performance.now();
+const tick=t=>{
+  const ps=pathEls(),dg=s.querySelector('#dots');
+  if(ps.length>1&&dg){
+    if(dots.length<14&&Math.random()<0.18){dots.push({p:0,b:1+Math.floor(Math.random()*(ps.length-1)),stage:0,v:0.006+Math.random()*0.006})}
+    dots.forEach(d=>{d.p+=d.v*1.6;if(d.p>=1&&d.stage===0){d.stage=1;d.p=0}});
+    dots=dots.filter(d=>!(d.stage===1&&d.p>=1));
+    dg.innerHTML=dots.map(d=>{const el=d.stage?ps[d.b]:ps[0];const L=el.getTotalLength();const pt=el.getPointAtLength(L*Math.min(d.p,1));return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="4" fill="${d.stage?'#4ccb8a':'#ff5a4f'}"/>`}).join('');
+  }
+  raf=requestAnimationFrame(tick);
+};
+if(!reduce)raf=requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
